@@ -102,6 +102,7 @@ export interface CuratedClient {
   pmLeverageConvert:      CuratedMethod<'pm_leverage_convert', 'account'>;
   pmDisputeOracleRespond: CuratedMethod<'pm_dispute_oracle_respond', 'oracle'>;
   pmUnban:                CuratedMethod<'pm_unban', 'resolver'>;
+  setAgentPermission:     CuratedMethod<'set_agent_permission', 'account'>;
 }
 
 export const CURATED_METHOD_TO_OP: Record<keyof CuratedClient, OperationName> = {
@@ -171,6 +172,7 @@ export const CURATED_METHOD_TO_OP: Record<keyof CuratedClient, OperationName> = 
   pmLeverageConvert: 'pm_leverage_convert',
   pmDisputeOracleRespond: 'pm_dispute_oracle_respond',
   pmUnban: 'pm_unban',
+  setAgentPermission: 'set_agent_permission',
 };
 
 export const CURATED_IMPLICIT_FIELD: Partial<Record<keyof CuratedClient, string>> = {
@@ -239,4 +241,5 @@ export const CURATED_IMPLICIT_FIELD: Partial<Record<keyof CuratedClient, string>
   pmLeverageConvert: 'account',
   pmDisputeOracleRespond: 'oracle',
   pmUnban: 'resolver',
+  setAgentPermission: 'account',
 };

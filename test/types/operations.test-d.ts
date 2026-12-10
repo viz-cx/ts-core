@@ -21,6 +21,13 @@ expectAssignable<OperationParams<'pm_lazy_deposit'>>({
   amount: '1.000 VIZ' as AssetInput<'VIZ'>,
 });
 
+expectAssignable<OperationName>('set_agent_permission');
+// operations must be known op names
+expectError<OperationParams<'set_agent_permission'>>({
+  account: 'alice' as AccountName, agentName: 'bot', agentKey: 'VIZ…',
+  operations: ['not_an_op'], expiration: '1970-01-01T00:00:00', addons: [],
+});
+
 // amount is required
 expectError<OperationParams<'pm_place_bet'>>({
   account: 'alice' as AccountName,

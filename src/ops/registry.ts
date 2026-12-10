@@ -396,6 +396,19 @@ export interface OperationMap {
     unbanOracle: boolean;
     unbanCreator: boolean;
   };
+  /** HF15 agent access: let `agentKey` sign the listed ops for `account`. Active authority. */
+  set_agent_permission: {
+    account: AccountName;
+    /** Label unique per principal, `[a-z0-9_-]`. */
+    agentName: string;
+    agentKey: PublicKey | string;
+    /** Wire op names (`transfer`, `pm_place_bet`, …). Empty together with `addons` = revoke. */
+    operations: ReadonlyArray<OperationName>;
+    /** `'1970-01-01T00:00:00'` = perpetual; a past time revokes. */
+    expiration: string;
+    /** Off-chain scopes (e.g. `'vizhub'`); stored by the node, never interpreted. */
+    addons: ReadonlyArray<string>;
+  };
 }
 
 export type OperationName = keyof OperationMap;
@@ -427,4 +440,5 @@ export const OP_NAMES: ReadonlyArray<OperationName> = [
   'pm_lazy_deposit', 'pm_lazy_withdraw',
   'pm_leverage_open', 'pm_leverage_close', 'pm_leverage_convert',
   'pm_dispute_oracle_respond', 'pm_unban',
+  'set_agent_permission',
 ];

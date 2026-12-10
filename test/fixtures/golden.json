@@ -813,6 +813,23 @@
       "hex": "6303726573036f7261010000"
     },
     {
+      "name": "set_agent_permission",
+      "sample": {
+        "account": "alice",
+        "agent_name": "bot-1",
+        "agent_key": "VIZ854Zwsap3RRynKwKYgnsPnoGtL2weiXRjp57Z5ojKCpRJszL2R",
+        "operations": [
+          "transfer",
+          "award"
+        ],
+        "expiration": "2027-01-01T00:00:00",
+        "addons": [
+          "vizhub"
+        ]
+      },
+      "hex": "6905616c69636505626f742d3103a31847754ed837e6f177b587382a1993a91276a08ac26aa0e7673b19ab57b2fc02056177617264087472616e7366657280ec366b010676697a68756200"
+    },
+    {
       "name": "account_witness_vote",
       "sample": {
         "account": "alice",

@@ -19,6 +19,7 @@ describe('chain constants', () => {
     expect(OP_TYPE_IDS['pm_lazy_withdraw']).toBe(83);
     expect(OP_TYPE_IDS['pm_leverage_open']).toBe(91);
     expect(OP_TYPE_IDS['pm_unban']).toBe(99);
+    expect(OP_TYPE_IDS['set_agent_permission']).toBe(105);
     expect(OP_TYPE_IDS['pm_batch_settle']).toBeUndefined(); // virtual
   });
 });
