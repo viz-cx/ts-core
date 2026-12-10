@@ -23,9 +23,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - uses: changesets/action@v1
+        id: changesets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish to npm
+        # With pending changesets the action leaves the Version PR branch checked out, package.json
+        # already bumped: publishing here would release before that PR is reviewed and merged.
+        if: steps.changesets.outputs.hasChangesets == 'false'
         run: |
           CURRENT=$(node -p "require('./package.json').version")
           PUBLISHED=$(npm view @viz-cx/core version 2>/dev/null || echo "none")
