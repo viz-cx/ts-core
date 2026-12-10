@@ -1,5 +1,11 @@
 # @viz-cx/core
 
+## 0.9.0
+
+### Minor Changes
+
+- cc188ca: HF15 agent access: `set_agent_permission` (op 105) as a typed op, `client.setAgentPermission()` and tx builder method; `api.getAgentPermissions()`. `DynamicGlobalProperties` gains the optional HF16/HF17 fields (`round_anchor_time`, `round_anchor_round`, `emergency_schedule_size_on_entry`).
+
 ## 0.8.0
 
 ### Minor Changes
