@@ -167,6 +167,7 @@ export const SAMPLES = {
   pm_leverage_convert: { account: 'alice', position_id: 5, conversion_profit_cost: 300 },
   pm_dispute_oracle_respond: { oracle: 'ora', market_id: 7, response: 'rebuttal' },
   pm_unban: { resolver: 'res', target: 'ora', unban_oracle: true, unban_creator: false },
+  set_agent_permission: { account: 'alice', agent_name: 'bot-1', agent_key: TEST_PUBKEY, operations: ['transfer', 'award'], expiration: '2027-01-01T00:00:00', addons: ['vizhub'] },
   // Deprecated aliases — same payload as their canonical equivalents:
   account_witness_vote: { account: 'alice', validator: 'bob', approve: true },
   account_witness_proxy: { account: 'alice', proxy: 'bob' },

@@ -105,6 +105,7 @@ export interface TxBuilder {
   pmLeverageConvert(p: OperationParams<'pm_leverage_convert'>): TxBuilder;
   pmDisputeOracleRespond(p: OperationParams<'pm_dispute_oracle_respond'>): TxBuilder;
   pmUnban(p: OperationParams<'pm_unban'>): TxBuilder;
+  setAgentPermission(p: OperationParams<'set_agent_permission'>): TxBuilder;
   build(): Promise<UnsignedTransaction>;
   sign(key: Wif | string): SignedTxBuilder;
 }
@@ -297,6 +298,7 @@ export function createTxBuilder(opts: TxBuilderOptions): TxBuilder {
     pmLeverageConvert:              (p) => builder.op('pm_leverage_convert', p),
     pmDisputeOracleRespond:         (p) => builder.op('pm_dispute_oracle_respond', p),
     pmUnban:                        (p) => builder.op('pm_unban', p),
+    setAgentPermission:             (p) => builder.op('set_agent_permission', p),
 
     async build() {
       if (ops.length === 0) {

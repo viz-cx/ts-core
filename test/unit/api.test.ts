@@ -39,6 +39,8 @@ describe('ReadApi', () => {
     await api.getKeyReferences(['VIZkey']);
     await api.getValidatorByAccount('alice');
     await api.getActiveValidators();
+    await api.getAgentPermissions('alice');
+    expect(call).toHaveBeenLastCalledWith('database_api.get_agent_permissions', ['alice']);
     expect(call).toHaveBeenNthCalledWith(1, 'database_api.lookup_account_names', [['alice']]);
     expect(call).toHaveBeenNthCalledWith(2, 'database_api.get_block_header', [42]);
     expect(call).toHaveBeenNthCalledWith(3, 'account_history.get_account_history', ['alice', -1, 100]);

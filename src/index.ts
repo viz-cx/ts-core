@@ -16,6 +16,7 @@ export type {
   Block,
   AccountHistoryItem,
   DynamicGlobalProperties,
+  AgentPermission,
 } from './api';
 
 export { createHttpTransport } from './transport';

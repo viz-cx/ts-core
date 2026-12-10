@@ -13,6 +13,11 @@ export interface DynamicGlobalProperties {
   total_pow?: number;
   total_vesting_fund?: string;
   total_vesting_shares?: string;
+  /** HF16 round anchor. */
+  round_anchor_time?: string;
+  round_anchor_round?: number;
+  /** HF17. */
+  emergency_schedule_size_on_entry?: number;
   [k: string]: unknown;
 }
 
@@ -59,6 +64,19 @@ export type AccountHistoryItem = {
   op: readonly [string, Record<string, unknown>];
 };
 
+/** A principal's agent row (HF15) as returned by `get_agent_permissions`; expired rows are included. */
+export interface AgentPermission {
+  account: string;
+  agent_name: string;
+  agent_key: string;
+  operations: string[];
+  /** `'1970-01-01T00:00:00'` = perpetual. */
+  expiration: string;
+  addons: string[];
+  /** Past expiration at head block time: grants nothing. */
+  expired: boolean;
+}
+
 export interface ReadApi {
   getDynamicGlobalProperties(): Promise<DynamicGlobalProperties>;
   getAccounts(names: ReadonlyArray<AccountName | string>): Promise<Account[]>;
@@ -68,6 +86,7 @@ export interface ReadApi {
   getAccountHistory(name: AccountName | string, from: number, limit: number): Promise<Array<readonly [number, AccountHistoryItem]>>;
   getOpsInBlock(blockNum: number, onlyVirtual: boolean): Promise<AccountHistoryItem[]>;
   getKeyReferences(keys: string[]): Promise<string[][]>;
+  getAgentPermissions(account: AccountName | string): Promise<AgentPermission[]>;
   getValidatorByAccount(account: AccountName | string): Promise<unknown>;
   getActiveValidators(): Promise<string[]>;
   /** @deprecated Prefer {@link ReadApi.getValidatorByAccount}. */
@@ -90,6 +109,7 @@ export function createReadApi(t: Transport): ReadApi {
     getAccountHistory:          (n, from, limit) => t.call('account_history.get_account_history', [n, from, limit]),
     getOpsInBlock:              (n, onlyVirtual) => t.call('operation_history.get_ops_in_block', [n, onlyVirtual]),
     getKeyReferences:           (keys) => t.call('account_by_key.get_key_references', [keys]),
+    getAgentPermissions:        (a) => t.call('database_api.get_agent_permissions', [a]),
     getValidatorByAccount:      (a) => t.call('validator_api.get_validator_by_account', [a]),
     getActiveValidators:        () => t.call('validator_api.get_active_validators', []),
     getWitnessByAccount:        (a) => t.call('validator_api.get_witness_by_account', [a]),

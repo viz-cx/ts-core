@@ -109,6 +109,14 @@ describe('curated methods', () => {
     });
   });
 
+  describe('setAgentPermission', () => {
+    it('injects `account` and snake-cases keys', async () => {
+      const [op, p] = await send('setAgentPermission', { agentName: 'bot-1', agentKey: 'VIZ854Zwsap3RRynKwKYgnsPnoGtL2weiXRjp57Z5ojKCpRJszL2R', operations: ['transfer'], expiration: '1970-01-01T00:00:00', addons: [] });
+      expect(op).toBe('set_agent_permission');
+      expect(p).toMatchObject({ account: 'alice', agent_name: 'bot-1', operations: ['transfer'], expiration: '1970-01-01T00:00:00', addons: [], extensions: [] });
+    });
+  });
+
   // ─── Vesting ────────────────────────────────────────────────────────────────
 
   describe('transferToVesting', () => {

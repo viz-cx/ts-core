@@ -67,6 +67,7 @@ export const OP_TYPE_IDS: Readonly<Record<string, number>> = {
   pm_leverage_convert: 93,
   pm_dispute_oracle_respond: 98,
   pm_unban: 99,
+  set_agent_permission: 105,
   // Deprecated aliases share the validator op ids:
   account_witness_vote: 7,
   account_witness_proxy: 8,

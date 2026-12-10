@@ -225,6 +225,7 @@ await client.api.getAccountHistory('alice', -1, 20);
 await client.api.getActiveValidators();          // formerly getActiveWitnesses
 await client.api.getValidatorByAccount('alice'); // formerly getWitnessByAccount
 await client.api.getKeyReferences([pubKey]);
+await client.api.getAgentPermissions('alice');   // HF15 agent rows (expired ones included)
 ```
 
 ## Auth helpers
@@ -297,6 +298,17 @@ pm_add_liquidity  pm_withdraw_liquidity  pm_resolve_market  pm_no_contest
 pm_dispute_create  pm_dispute_vote  pm_dispute_resolve  pm_transfer_position
 pm_lazy_deposit  pm_lazy_withdraw  pm_leverage_open  pm_leverage_close  pm_leverage_convert
 pm_dispute_oracle_respond  pm_unban
+set_agent_permission
+```
+
+Agent access (HF15) — let another key sign an explicit list of your operations:
+
+```ts
+await client.setAgentPermission({
+  agentName: 'bot-1', agentKey, operations: ['award', 'pm_place_bet'],
+  expiration: '1970-01-01T00:00:00', // epoch = perpetual
+  addons: [],                        // off-chain scopes, e.g. ['vizhub']
+}); // operations: [] and addons: [] revokes the agent
 ```
 
 Prediction-market (HF14) ops are available as curated methods too:

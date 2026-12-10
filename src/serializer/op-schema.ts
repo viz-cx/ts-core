@@ -228,6 +228,11 @@ export const OP_SCHEMA: Record<string, ReadonlyArray<readonly [string, FieldType
     ['resolver','string'],['target','string'],['unban_oracle','bool'],['unban_creator','bool'],
     ['extensions','extensions'],
   ],
+  set_agent_permission: [
+    ['account','string'],['agent_name','string'],['agent_key','pubkey'],
+    ['operations','string-set'],['expiration','time'],['addons','string-set'],
+    ['extensions','extensions'],
+  ],
 };
 
 // Deprecated aliases share schemas and type IDs:
