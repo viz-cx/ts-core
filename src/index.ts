@@ -9,7 +9,7 @@ export { Asset, viz, shares } from './asset';
 export { keys } from './auth';
 export type { KeySet, Role } from './auth';
 
-export { createReadApi } from './api';
+export { createReadApi, isAgentPermissionExpired } from './api';
 export type {
   ReadApi,
   Account,

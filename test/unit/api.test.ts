@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createReadApi } from '../../src/api';
+import { createReadApi, isAgentPermissionExpired } from '../../src/api';
+import type { AgentPermission } from '../../src/api';
 import type { Transport } from '../../src/transport';
 
 describe('ReadApi', () => {
@@ -59,4 +60,32 @@ describe('ReadApi', () => {
     expect(call).toHaveBeenNthCalledWith(1, 'validator_api.get_witness_by_account', ['alice']);
     expect(call).toHaveBeenNthCalledWith(2, 'validator_api.get_active_witnesses', []);
   });
+  describe('isAgentPermissionExpired', () => {
+    const row = (expiration: string): AgentPermission => ({
+      account: 'alice',
+      agent_name: 'bot-1',
+      agent_key: 'VIZ854Zwsap3RRynKwKYgnsPnoGtL2weiXRjp57Z5ojKCpRJszL2R',
+      operations: ['transfer'],
+      expiration,
+      addons: [],
+      expired: false,
+    });
+
+    it('returns false for the perpetual epoch marker', () => {
+      expect(isAgentPermissionExpired(row('1970-01-01T00:00:00'), '2030-01-01T00:00:00')).toBe(false);
+    });
+
+    it('returns true once head time passes expiration', () => {
+      expect(isAgentPermissionExpired(row('2026-12-01T00:00:00'), '2026-12-16T00:00:00')).toBe(true);
+    });
+
+    it('returns false before expiration', () => {
+      expect(isAgentPermissionExpired(row('2027-01-01T00:00:00'), '2026-12-16T00:00:00')).toBe(false);
+    });
+
+    it('treats the exact expiration instant as expired', () => {
+      expect(isAgentPermissionExpired(row('2026-12-16T00:00:00'), '2026-12-16T00:00:00')).toBe(true);
+    });
+  });
+
 });

@@ -77,6 +77,23 @@ export interface AgentPermission {
   expired: boolean;
 }
 
+/**
+ * Derives `expired` for a row returned by `getAgentPermissions`.
+ *
+ * The node keeps expired rows in the response, and `expiration` is
+ * `'1970-01-01T00:00:00'` for a perpetual grant, so the comparison must be
+ * done against the current head-block time rather than trusting any cached
+ * boolean. Exported as a pure function so it can be unit-tested without a
+ * transport; callers pass the head timestamp explicitly.
+ */
+export function isAgentPermissionExpired(permission: AgentPermission, headTime: string): boolean
+{
+  if (permission.expiration === '1970-01-01T00:00:00') {
+    return false;
+  }
+  return Date.parse(permission.expiration) <= Date.parse(headTime);
+}
+
 export interface ReadApi {
   getDynamicGlobalProperties(): Promise<DynamicGlobalProperties>;
   getAccounts(names: ReadonlyArray<AccountName | string>): Promise<Account[]>;
